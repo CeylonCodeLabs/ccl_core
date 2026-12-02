@@ -1,6 +1,7 @@
+import 'dart:ui';
+
 import 'package:ccl_core/src/currency/currency.dart';
 import 'package:ccl_core/src/number_formatter/number_formatter.dart';
-import 'package:flutter/material.dart';
 
 /// Extension methods for the `String` type.
 extension StringExtension on String {
