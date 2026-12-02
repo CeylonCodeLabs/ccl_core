@@ -2,7 +2,7 @@ import 'package:intl/intl.dart';
 
 /// A utility class for formatting and parsing numbers.
 class NumberFormatter {
-  static late NumberFormatter? _instance;
+  static NumberFormatter? _instance;
   final NumberFormat _formatter;
 
   NumberFormatter._internal(this._formatter) {

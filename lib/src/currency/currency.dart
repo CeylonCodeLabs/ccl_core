@@ -2,7 +2,7 @@ import 'package:intl/intl.dart';
 
 /// A utility class for formatting and parsing currency values.
 class Currency {
-  static late Currency? _instance;
+  static Currency? _instance;
   final NumberFormat _currency;
   final NumberFormat _currencyCompact;
   final NumberFormat _currencySimple;

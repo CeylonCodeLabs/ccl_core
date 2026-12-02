@@ -30,7 +30,7 @@ extension DateTimeExtension on DateTime {
   //region date month year
   /// Default => 2022-05-24 => 24-5-2022
   String toDMY([String? separator1 = '-', String? separator2 = '-']) =>
-      DateFormat('d${separator1}M${separator1}y').format(this);
+      DateFormat('d${separator1}M${separator2}y').format(this);
 
   /// Default => 2022-05-24 => 24-05-22
   String toDdMmYy([String? separator1 = '-', String? separator2 = '-']) =>
@@ -117,7 +117,7 @@ extension DateTimeExtension on DateTime {
   String toHHmm() => DateFormat('HH:mm').format(this);
 
   /// Result => 19:05:12
-  String toHHmmss() => DateFormat('HH:mm').format(this);
+  String toHHmmss() => DateFormat('HH:mm:ss').format(this);
 //endregion time
 }
 
@@ -162,7 +162,7 @@ extension NullDateTimeExtension on DateTime? {
   String? toDMY([String? separator1 = '-', String? separator2 = '-']) =>
       this == null
           ? null
-          : DateFormat('d${separator1}M${separator1}y').format(this!);
+          : DateFormat('d${separator1}M${separator2}y').format(this!);
 
   /// Default => 2022-05-24 => 24-05-22
   String? toDdMmYy([String? separator1 = '-', String? separator2 = '-']) =>
@@ -280,6 +280,6 @@ extension NullDateTimeExtension on DateTime? {
   String? toHHmm() => this == null ? null : DateFormat('HH:mm').format(this!);
 
   /// Result => 19:05:12
-  String? toHHmmss() => this == null ? null : DateFormat('HH:mm').format(this!);
+  String? toHHmmss() => this == null ? null : DateFormat('HH:mm:ss').format(this!);
 //endregion time
 }

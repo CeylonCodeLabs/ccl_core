@@ -4,7 +4,7 @@ class CCLValidators {
   /// * [value] : any value
   static String? validateRequired(dynamic value) {
     return value == null || (value is String && value.trim().isEmpty)
-        ? 'This filed is required'
+        ? 'This field is required'
         : null;
   }
 
@@ -18,7 +18,7 @@ class CCLValidators {
     if (value != null && value.isNotEmpty && regex.hasMatch(value)) {
       return null;
     } else if (value == null || value.isEmpty) {
-      return 'This filed is required';
+      return 'This field is required';
     } else {
       return 'Please enter valid email';
     }
@@ -50,7 +50,7 @@ class CCLValidators {
             ((value == null || value.isEmpty) && optional)) {
           return null;
         } else if (value == null || value.isEmpty) {
-          return 'This filed is required';
+          return 'This field is required';
         } else {
           return 'Please enter valid land number';
         }
@@ -58,7 +58,7 @@ class CCLValidators {
         if ((value == null || value.isEmpty) && optional) {
           return null;
         } else if (value == null || value.isEmpty) {
-          return 'This filed is required';
+          return 'This field is required';
         } else if (value.isNotEmpty &&
             (value.length == 9 ||
                 value.length == 10 ||
@@ -79,7 +79,7 @@ class CCLValidators {
       if ((value == null || value.isEmpty) && optional) {
         return null;
       } else if (value == null || value.isEmpty) {
-        return 'This filed is required';
+        return 'This field is required';
       } else if (regex.hasMatch(value)) {
         return null;
       }
@@ -101,7 +101,7 @@ class CCLValidators {
         (regex1.hasMatch(value) || regex2.hasMatch(value))) {
       return null;
     } else if (value == null || value.isEmpty) {
-      return 'This filed is required';
+      return 'This field is required';
     } else {
       return 'Please enter valid NIC number';
     }
@@ -137,7 +137,7 @@ class CCLValidators {
         (password != null && password.isNotEmpty && value == password)) {
       return null;
     } else if (value == null || value.isEmpty) {
-      return 'This filed is required';
+      return 'This field is required';
     } else {
       return 'Passwords are not matching';
     }
@@ -151,13 +151,13 @@ class CCLValidators {
   static String? validatePinCode(String? value,
       {int length = 6, bool numbersOnly = true}) {
     if (value != null && value.isNotEmpty && (value.length == length)) {
-      if (numbersOnly && !value.contains(RegExp(r'[^0-9]'))) {
+      if (!numbersOnly || !value.contains(RegExp(r'[^0-9]'))) {
         return null;
       } else {
         return 'Only numbers are allowed';
       }
     } else if (value == null || value.isEmpty) {
-      return 'This filed is required';
+      return 'This field is required';
     } else {
       return 'Enter all $length digits';
     }
