@@ -1,3 +1,3 @@
-library ccl_core;
+library;
 
 export 'src/packages.dart';

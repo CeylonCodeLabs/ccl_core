@@ -2,7 +2,7 @@ class CCLValidators {
   /// Validate given value
   ///
   /// * [value] : any value
-  static String? validateRequired(value) {
+  static String? validateRequired(dynamic value) {
     return value == null || (value is String && value.trim().isEmpty)
         ? 'This filed is required'
         : null;

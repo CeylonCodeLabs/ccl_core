@@ -8,17 +8,17 @@ void main() {
     //-------------------------------------
     group('isNotNullAndNotEmpty', () {
       test('should return true for a non-null, non-empty string', () {
-        const String? testString = 'hello';
+        const String testString = 'hello';
         expect(testString.isNotNullAndNotEmpty, isTrue);
       });
 
       test('should return true for a string with whitespace if not trimmed', () {
-        const String? testString = '  world  ';
+        const String testString = '  world  ';
         expect(testString.isNotNullAndNotEmpty, isTrue);
       });
 
       test('should return false for an empty string', () {
-        const String? testString = '';
+        const String testString = '';
         expect(testString.isNotNullAndNotEmpty, isFalse);
       });
 
@@ -29,7 +29,7 @@ void main() {
 
       // Example of using the promoted value (though the test is simple)
       test('allows safe access after true check with bang operator', () {
-        const String? testString = "dart";
+        const String testString = "dart";
         if (testString.isNotNullAndNotEmpty) {
           // In a real scenario, you'd use testString! here
           expect(testString.length, 4); // Use '!' to satisfy the linter
@@ -44,19 +44,19 @@ void main() {
     //-------------------------------------
     group('isNullOrEmpty', () {
       test('should return false for a non-null, non-empty string', () {
-        const String? testString = 'hello';
+        const String testString = 'hello';
         expect(testString.isNullOrEmpty, isFalse);
       });
 
       test('should return false for a string with whitespace if not trimmed', () {
         // Your current implementation of isNullOrEmpty considers "  " as not empty.
         // If you wanted it to be empty after trimming, the logic would need to change.
-        const String? testString = '  world  ';
+        const String testString = '  world  ';
         expect(testString.isNullOrEmpty, isFalse);
       });
 
       test('should return true for an empty string', () {
-        const String? testString = '';
+        const String testString = '';
         expect(testString.isNullOrEmpty, isTrue);
       });
 
@@ -67,7 +67,7 @@ void main() {
 
       // Example showing that after a false check, it's considered non-null and non-empty
       test('implies non-null and non-empty after false check', () {
-        const String? testString = "flutter";
+        const String testString = "flutter";
         if (!testString.isNullOrEmpty) {
           // If it's NOT null or empty, then it must be non-null.
           expect(testString.isNotEmpty, isTrue); // Use '!'
@@ -82,8 +82,8 @@ void main() {
     //----------------------------------------------------------------------
     group('Combined Logic', () {
       test('isNotNullAndNotEmpty should be the opposite of isNullOrEmpty for non-null strings', () {
-        const String? nonEmptyString = "text";
-        const String? emptyString = "";
+        const String nonEmptyString = "text";
+        const String emptyString = "";
 
         expect(nonEmptyString.isNotNullAndNotEmpty, !nonEmptyString.isNullOrEmpty);
         expect(emptyString.isNotNullAndNotEmpty, !emptyString.isNullOrEmpty);

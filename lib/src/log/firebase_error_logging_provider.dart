@@ -19,7 +19,7 @@ class FirebaseErrorLoggingProvider implements ErrorLoggingProvider {
   Future<void> log(String message, {LogLevel level = LogLevel.info}) {
     if ((_enableFirebaseCrashlyticsInDebug && kDebugMode) ||
         (_enableFirebaseCrashlyticsInRelease && kReleaseMode)) {
-      return _crashlytics.log('${level}: $message');
+      return _crashlytics.log('$level: $message');
     }
     return Future.value();
   }

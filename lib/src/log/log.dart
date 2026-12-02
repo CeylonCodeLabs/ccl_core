@@ -157,6 +157,7 @@ class Log {
   ///
   /// Example:
   ///
+  /// ```dart
   /// Future<void> main() async {
   ///   WidgetsFlutterBinding.ensureInitialized();
   ///   // If using Flutter
@@ -174,6 +175,7 @@ class Log {
   ///   Log.setup(); // Setup global error handlers after initialization
   ///   runApp(MyApp());
   /// }
+  /// ```
   static Future<void> init({
     String logName = 'App',
     bool logInDebugMode = true,
