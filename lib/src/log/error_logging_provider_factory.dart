@@ -1,5 +1,5 @@
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:googleapis_auth/auth_io.dart';
+import 'package:googleapis_auth/googleapis_auth.dart';
 
 import 'error_logging_provider.dart';
 import 'firebase_error_logging_provider.dart';
@@ -18,7 +18,7 @@ Future<ErrorLoggingProvider> getErrorLoggingProvider({
   required String googleCloudProjectId,
   required bool enableFirebaseCrashlyticsInDebug,
   required bool enableFirebaseCrashlyticsInRelease,
-  AutoRefreshingAuthClient? googleAuthClient,
+  AuthClient? googleAuthClient,
 }) async {
   if (isWebApp) {
     if (googleAuthClient == null) {

@@ -1,7 +1,9 @@
 import 'dart:developer' as developer;
 
+// shortcut: googleapis/logging/v2.dart deprecated in v19; migrate to google_cloud_logging_v2 when revisiting GCP logging.
+// ignore: deprecated_member_use
 import 'package:googleapis/logging/v2.dart' as logging;
-import 'package:googleapis_auth/auth_io.dart';
+import 'package:googleapis_auth/googleapis_auth.dart';
 import 'package:talker/talker.dart';
 
 import 'error_logging_provider.dart';
@@ -12,7 +14,7 @@ import 'error_logging_provider.dart';
 // service account key in a secure way.
 class GoogleCloudErrorLoggingProvider implements ErrorLoggingProvider {
   final String projectId;
-  final AutoRefreshingAuthClient client;
+  final AuthClient client;
   late final logging.LoggingApi _loggingApi;
 
   GoogleCloudErrorLoggingProvider(this.projectId, this.client) {
@@ -27,7 +29,8 @@ class GoogleCloudErrorLoggingProvider implements ErrorLoggingProvider {
   @override
   Future<void> recordError(dynamic exception, StackTrace? stack,
       {bool fatal = false, LogLevel level = LogLevel.error}) async {
-    await _writeLog(exception.toString(), level: level);
+    final msg = stack != null ? '$exception\n$stack' : exception.toString();
+    await _writeLog(msg, level: fatal ? LogLevel.critical : level);
   }
 
   @override

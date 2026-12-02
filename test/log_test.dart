@@ -1,6 +1,6 @@
 import 'package:ccl_core/ccl_core.dart';
-import 'package:ccl_core/src/log/log.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:talker_flutter/talker_flutter.dart';
 
 import 'mock_error_logging_provider.dart';
 
@@ -46,10 +46,35 @@ void main() {
       expect(mockErrorLoggingProvider.logCalledCount, 1);
     });
 
-    // test('e should call recordError on the error logging provider', () {
-    //   Log.e('Test', 'Error message');
-    //   expect(mockErrorLoggingProvider.recordErrorCalledCount, 1);
-    // });
+    test('e should call recordError on the error logging provider', () {
+      Log.e('Test', 'Error message');
+      expect(mockErrorLoggingProvider.recordErrorCalledCount, 1);
+    });
+
+    test(
+        'e should call recordError on the error logging provider even when console logging is disabled',
+        () async {
+      Log.reset();
+      await Log.init(
+        logInDebugMode: false,
+        logInProfileMode: false,
+        logInReleaseMode: false,
+        errorLoggingProvider: mockErrorLoggingProvider,
+      );
+
+      final err = Exception('boom');
+      Log.e('Test', 'Error message',
+          exception: err, stackTrace: StackTrace.current);
+      expect(mockErrorLoggingProvider.recordErrorCalledCount, 1);
+      expect(mockErrorLoggingProvider.lastException, err);
+    });
+
+    test('w should preserve LogLevel.warning when forwarding to provider',
+        () async {
+      await Log.init(errorLoggingProvider: mockErrorLoggingProvider);
+      Log.w('Test', 'Warn message');
+      expect(mockErrorLoggingProvider.lastLogLevel, LogLevel.warning);
+    });
 
     test('setup should configure error handlers', () {
       Log.setup();
