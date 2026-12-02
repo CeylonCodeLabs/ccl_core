@@ -1,4 +1,25 @@
 
+<a name="v0.11.0"></a>
+## [v0.11.0](https://github.com/pasaneramusugoda/flutter_support_pack/compare/v0.10.0...v0.11.0) (2026-12-02)
+
+### Build
+
+* **Deps:** upgrade dependencies and bump to v0.11.0
+
+### Chore
+
+* **Core:** enable flutter_lints, untrack .dart_tool, and export Log types
+
+### Docs
+
+* **ReadMe:** Updates
+
+### Fix
+
+* **Core:** fix Currency/NumberFormatter init, DateTime formats, and CCLValidators
+* **Log:** fix Web compilation via conditional imports and release-mode error reporting
+
+
 <a name="v0.10.0"></a>
 ## [v0.10.0](https://github.com/pasaneramusugoda/flutter_support_pack/compare/v0.9.0...v0.10.0) (2026-11-06)
 

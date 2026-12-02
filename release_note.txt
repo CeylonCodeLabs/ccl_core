@@ -1,3 +1,5 @@
-- chore(Release): v0.10.0 (Pasan Eramusugoda)
-- build(Deps): Update dependencies (Pasan Eramusugoda)
+- fix(Log): fix Web compilation via conditional imports and release-mode error reporting (Pasan Eramusugoda)
+- fix(Core): fix Currency/NumberFormatter init, DateTime formats, and CCLValidators (Pasan Eramusugoda)
+- chore(Core): enable flutter_lints, untrack .dart_tool, and export Log types (Pasan Eramusugoda)
+- build(Deps): upgrade dependencies and bump to v0.11.0 (Pasan Eramusugoda)
 - docs(ReadMe): Updates (Pasan Eramusugoda)
